@@ -112,7 +112,7 @@ export default function Education() {
     <section
       id="education"
       ref={containerRef}
-      className="relative bg-[#FAFAFA] py-20 sm:py-28 lg:py-36 px-5 sm:px-8 border-b border-neutral-200"
+      className="relative scroll-mt-24 bg-[#FAFAFA] py-20 sm:py-28 lg:py-36 px-5 sm:px-8 border-b border-neutral-200"
     >
       <div className="container-custom mx-auto space-y-16 sm:space-y-20">
 
@@ -124,7 +124,7 @@ export default function Education() {
             transition={{ duration: 0.4 }}
             className="editorial-label"
           >
-            05 — EDUCATION
+            01 — EDUCATION &amp; QUALIFICATIONS
           </motion.div>
 
           <h2 className="text-xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-black leading-[1.02] whitespace-nowrap">

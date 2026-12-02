@@ -9,13 +9,10 @@ import { useScroll } from '@/components/ui/use-scroll';
 import { createPortal } from 'react-dom';
 import {
   ArrowRight,
-  FileText,
   Camera,
   X,
   Menu,
-  Globe,
-  ExternalLink,
-  Code2,
+  BriefcaseBusiness,
 } from 'lucide-react';
 import { personalInfo, socialLinks } from '@/data/portfolio';
 
@@ -31,12 +28,10 @@ export function Header() {
   const links = [
     { label: 'Home', href: 'hero', isRoute: false, num: '01' },
     { label: 'About', href: 'about', isRoute: false, num: '02' },
-    { label: 'Work', href: 'projects', isRoute: false, num: '03' },
-    { label: 'Experience', href: 'experience', isRoute: false, num: '04' },
-    { label: 'Expertise', href: 'expertise', isRoute: false, num: '05' },
-    { label: 'Education', href: 'education', isRoute: false, num: '06' },
-    { label: 'Moments', href: '/moments', isRoute: true, num: '07' },
-    { label: 'Contact', href: 'contact', isRoute: false, num: '08' },
+    { label: 'Work', href: '/work', isRoute: true, num: '03' },
+    { label: 'Moments', href: '/moments', isRoute: true, num: '04' },
+    { label: 'Social', href: 'social', isRoute: false, num: '05' },
+    { label: 'Contact', href: 'contact', isRoute: false, num: '06' },
   ];
 
   // Active section tracking via IntersectionObserver
@@ -54,7 +49,7 @@ export function Header() {
       { threshold: 0.2, rootMargin: '-15% 0px -45% 0px' }
     );
 
-    const sectionIds = ['hero', 'about', 'projects', 'experience', 'expertise', 'education', 'contact'];
+    const sectionIds = ['hero', 'about', 'social', 'contact'];
     sectionIds.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
@@ -131,10 +126,6 @@ export function Header() {
               <span className="font-extrabold text-sm sm:text-base uppercase tracking-tight text-black leading-none group-hover:opacity-80 transition-opacity">
                 {personalInfo.name}
               </span>
-              <span className="text-[10px] font-mono font-semibold tracking-widest text-neutral-500 uppercase flex items-center gap-1.5 mt-0.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                AVAILABLE FOR WORK
-              </span>
             </div>
           </button>
 
@@ -163,25 +154,17 @@ export function Header() {
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}
-                  {link.isRoute && <Camera className="h-3 w-3" />}
+                  {link.isRoute && (link.href === '/moments'
+                    ? <Camera className="h-3 w-3" />
+                    : <BriefcaseBusiness className="h-3 w-3" />)}
                   {link.label}
                 </button>
               );
             })}
           </div>
 
-          {/* ── Right Actions: Resume & Let's Talk ── */}
+          {/* ── Right Action ── */}
           <div className="hidden sm:flex items-center gap-2.5">
-            <a
-              href={personalInfo.resume}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-white/80 px-4 py-2 text-xs font-bold text-neutral-800 hover:bg-neutral-100 hover:border-black hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 shadow-xs"
-            >
-              <FileText className="h-3.5 w-3.5 text-neutral-500" />
-              Resume
-            </a>
-
             <button
               onClick={() => handleLinkClick('contact', false)}
               className="group inline-flex items-center gap-1.5 rounded-full bg-black px-4.5 py-2 text-xs font-bold text-white hover:bg-neutral-800 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 cursor-pointer shadow-sm"
@@ -307,7 +290,9 @@ function MobileOverlay({
                   </span>
                   <span>{link.label}</span>
                 </div>
-                {link.isRoute && <Camera className="h-4 w-4 text-neutral-400" />}
+                {link.isRoute && (link.href === '/moments'
+                  ? <Camera className="h-4 w-4 text-neutral-400" />
+                  : <BriefcaseBusiness className="h-4 w-4 text-neutral-400" />)}
               </button>
             );
           })}
@@ -316,15 +301,13 @@ function MobileOverlay({
         {/* Bottom Actions & Socials */}
         <div className="space-y-3 pt-2 border-t border-neutral-100">
           <div className="grid grid-cols-2 gap-2">
-            <a
-              href={personalInfo.resume}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              onClick={() => onLinkClick('/moments', true)}
               className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-neutral-300 text-neutral-800 font-bold text-xs hover:bg-neutral-50 transition"
             >
-              <FileText className="h-4 w-4 text-neutral-500" />
-              Resume
-            </a>
+              <Camera className="h-4 w-4 text-neutral-500" />
+              My Moments
+            </button>
             <button
               onClick={() => onLinkClick('contact', false)}
               className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-black text-white font-bold text-xs hover:bg-neutral-800 transition cursor-pointer"

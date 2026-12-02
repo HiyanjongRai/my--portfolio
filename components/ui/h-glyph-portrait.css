@@ -1,0 +1,66 @@
+.h-glyph-portrait {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  height: min(84vh, 840px);
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  color: #eee;
+}
+
+.h-glyph-portrait__silhouette {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 96%;
+  height: 96%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  pointer-events: none;
+}
+
+.h-glyph-portrait__canvas,
+.h-glyph-portrait__canvas canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.h-glyph-portrait__canvas { z-index: 1; touch-action: pan-y; }
+.h-glyph-portrait__message { z-index: 2; }
+.h-glyph-portrait--compact {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.h-glyph-portrait__message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  color: #aaa;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.h-glyph-portrait__message span { color: #fff; }
+@media (max-width: 1023px) {
+  .h-glyph-portrait { min-height: 490px; height: min(68vh, 700px); }
+}
+@media (max-width: 640px) {
+  .h-glyph-portrait { min-height: 440px; height: 58vh; }
+}

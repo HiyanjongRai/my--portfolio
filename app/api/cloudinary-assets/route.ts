@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { v2 as cloudinary } from 'cloudinary';
 import { CloudinaryAsset } from '@/types/upload';
+import { hasUploadAuthorization } from '@/lib/upload-auth';
 
 cloudinary.config({
   cloud_name: process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME,
@@ -78,6 +79,10 @@ export async function GET() {
 
 export async function DELETE(request: Request) {
   try {
+    if (!(await hasUploadAuthorization())) {
+      return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
+    }
+
     const { public_id, resource_type = 'image' } = await request.json();
     if (!public_id) {
       return NextResponse.json({ error: 'public_id is required' }, { status: 400 });

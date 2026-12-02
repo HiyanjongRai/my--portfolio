@@ -31,6 +31,7 @@ export function UploadClient({ isAuthorized, slug }: UploadClientProps) {
   const router = useRouter();
   const [passkeyInput, setPasskeyInput] = useState('');
   const [keyError, setKeyError] = useState('');
+  const [isCheckingKey, setIsCheckingKey] = useState(false);
 
   const [assets, setAssets] = useState<CloudinaryAsset[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -104,18 +105,34 @@ export function UploadClient({ isAuthorized, slug }: UploadClientProps) {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
-  const handleKeySubmit = (e: React.FormEvent) => {
+  const handleKeySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanKey = passkeyInput.trim().toLowerCase();
+    const cleanKey = passkeyInput.trim();
     if (!cleanKey) {
       setKeyError('Please enter an access key');
       return;
     }
 
-    if (cleanKey === 'hiyan') {
-      router.push(`/upload/${cleanKey}`);
-    } else {
-      setKeyError('Invalid access key. Use your authorized upload URL.');
+    setIsCheckingKey(true);
+    try {
+      const response = await fetch('/api/upload-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accessKey: cleanKey }),
+      });
+
+      if (!response.ok) {
+        setKeyError(response.status === 503 ? 'Upload access is not configured on the server.' : 'Invalid access key.');
+        return;
+      }
+
+      setPasskeyInput('');
+      router.push('/upload/vault');
+      router.refresh();
+    } catch {
+      setKeyError('Could not verify the key. Please try again.');
+    } finally {
+      setIsCheckingKey(false);
     }
   };
 
@@ -286,7 +303,8 @@ export function UploadClient({ isAuthorized, slug }: UploadClientProps) {
 
             <form onSubmit={handleKeySubmit} className="flex gap-2">
               <input
-                type="text"
+                type="password"
+                autoComplete="current-password"
                 placeholder="Enter your access key"
                 value={passkeyInput}
                 onChange={(e) => {
@@ -297,9 +315,10 @@ export function UploadClient({ isAuthorized, slug }: UploadClientProps) {
               />
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition active:scale-95 cursor-pointer"
+                disabled={isCheckingKey}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95 disabled:cursor-wait disabled:opacity-70"
               >
-                Unlock
+                {isCheckingKey ? 'Checking…' : 'Unlock'}
                 <ArrowRight className="h-4 w-4" />
               </button>
             </form>

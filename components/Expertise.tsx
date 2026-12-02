@@ -71,7 +71,7 @@ export default function Expertise() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="expertise" ref={ref} className="relative bg-white py-20 sm:py-28 lg:py-36 px-5 sm:px-8 border-b border-neutral-200">
+    <section id="expertise" ref={ref} className="relative scroll-mt-24 bg-white py-20 sm:py-28 lg:py-36 px-5 sm:px-8 border-b border-neutral-200">
       <div className="container-custom mx-auto space-y-16 sm:space-y-20">
 
         {/* ── Section Header ── */}
@@ -82,7 +82,7 @@ export default function Expertise() {
             transition={{ duration: 0.4 }}
             className="editorial-label"
           >
-            04 — EXPERTISE &amp; SKILLS
+            03 — EXPERTISE &amp; SKILLS
           </motion.div>
 
           <h2 className="text-2xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-black leading-[1.02] whitespace-nowrap">

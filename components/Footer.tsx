@@ -1,19 +1,16 @@
 'use client';
 
-import { ArrowUp, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import Link from 'next/link';
-import { scrollToSection } from '@/lib/utils';
 import { personalInfo, socialLinks } from '@/data/portfolio';
 
 const navLinks = [
-  { href: 'hero', label: 'Home', isRoute: false },
-  { href: 'about', label: 'About', isRoute: false },
-  { href: 'projects', label: 'Work', isRoute: false },
-  { href: 'experience', label: 'Experience', isRoute: false },
-  { href: 'expertise', label: 'Expertise', isRoute: false },
-  { href: 'education', label: 'Education', isRoute: false },
-  { href: '/moments', label: 'Moments', isRoute: true },
-  { href: 'contact', label: 'Contact', isRoute: false },
+  { href: '/', label: 'Home' },
+  { href: '/#about', label: 'About' },
+  { href: '/work', label: 'Work' },
+  { href: '/moments', label: 'Moments' },
+  { href: '/#social', label: 'Social' },
+  { href: '/#contact', label: 'Contact' },
 ];
 
 const socials = [
@@ -22,14 +19,12 @@ const socials = [
   { name: 'Instagram', href: socialLinks.instagram },
   { name: 'Facebook', href: socialLinks.facebook },
   { name: 'Pinterest', href: socialLinks.pinterest },
+  { name: 'YouTube', href: socialLinks.youtube },
+  { name: 'TikTok', href: socialLinks.tiktok },
   { name: 'Blog', href: socialLinks.blog },
 ];
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <footer className="relative bg-black text-neutral-400 py-16 sm:py-20 px-5 sm:px-8 border-t border-neutral-900">
       <div className="container-custom mx-auto space-y-12">
@@ -37,37 +32,20 @@ export default function Footer() {
         {/* ── Top Row: Brand & Quick Navigation ── */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 pb-12 border-b border-neutral-900">
           <div className="space-y-2">
-            <button
-              onClick={() => scrollToSection('hero')}
-              className="text-left text-xl font-bold uppercase tracking-tight text-white hover:opacity-80 transition-opacity cursor-pointer"
-            >
+            <Link href="/" className="text-left text-xl font-bold uppercase tracking-tight text-white hover:opacity-80 transition-opacity">
               Hiyan Jong Rai
-            </button>
+            </Link>
             <p className="text-xs text-neutral-500 max-w-sm">
-              Backend Developer crafting scalable APIs, secure authentication systems, and performant data layers.
+              A little about my life, the moments I collect, and the things I make.
             </p>
           </div>
 
           {/* Nav Links */}
           <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-wider text-neutral-400">
             {navLinks.map((link) => (
-              link.isRoute ? (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="hover:text-white hover:-translate-y-0.5 transition-all duration-150 inline-block"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <button
-                  key={link.href}
-                  onClick={() => scrollToSection(link.href)}
-                  className="hover:text-white hover:-translate-y-0.5 transition-all duration-150 cursor-pointer inline-block"
-                >
-                  {link.label}
-                </button>
-              )
+              <Link key={link.href} href={link.href} className="hover:text-white hover:-translate-y-0.5 transition-all duration-150 inline-block">
+                {link.label}
+              </Link>
             ))}
           </nav>
         </div>
@@ -96,7 +74,7 @@ export default function Footer() {
 
           {/* Back to Top */}
           <button
-            onClick={scrollToTop}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="group order-3 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-neutral-400 hover:text-white hover:-translate-y-0.5 transition-all duration-150 cursor-pointer"
           >
             Back to Top

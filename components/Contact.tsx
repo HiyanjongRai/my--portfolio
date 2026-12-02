@@ -4,7 +4,6 @@ import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { 
   Mail, 
-  Phone, 
   MapPin, 
   Clock, 
   Send, 
@@ -26,6 +25,8 @@ const socials = [
   { name: 'Instagram', url: socialLinks.instagram },
   { name: 'Facebook', url: socialLinks.facebook },
   { name: 'Pinterest', url: socialLinks.pinterest },
+  { name: 'YouTube', url: socialLinks.youtube },
+  { name: 'TikTok', url: socialLinks.tiktok },
   { name: 'Dev Blog', url: socialLinks.blog },
 ];
 
@@ -79,7 +80,7 @@ export default function Contact() {
             transition={{ duration: 0.4 }}
             className="text-xs font-mono font-bold tracking-widest uppercase text-neutral-400"
           >
-            06 — CONTACT
+            03 — SAY HELLO
           </motion.div>
 
           <motion.h2
@@ -88,9 +89,8 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-white"
           >
-            Let&apos;s Build<br />
-            Something Great<br />
-            Together<span className="text-neutral-500">.</span>
+            Let&apos;s Keep<br />
+            In Touch<span className="text-neutral-500">.</span>
           </motion.h2>
 
           <motion.p
@@ -99,7 +99,7 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-[16px] sm:text-[18px] text-neutral-400 leading-[1.65] max-w-xl"
           >
-            Have an open role, an architecture idea, or a new project in mind? Reach out directly and let&apos;s turn concepts into production code.
+            Want to talk about something I made, share a travel idea, or just say hello? Send me a message — I&apos;d love to hear from you.
           </motion.p>
         </div>
 
@@ -126,16 +126,6 @@ export default function Contact() {
               </div>
 
               <div className="group border border-neutral-800 bg-neutral-950 hover:border-neutral-700 hover:-translate-y-0.5 hover:bg-neutral-900/60 p-5 rounded-sm space-y-1 transition-all duration-200">
-                <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Phone</p>
-                <a
-                  href={`tel:${personalInfo.phone}`}
-                  className="text-xs sm:text-sm font-bold text-white hover:text-neutral-300 transition-colors inline-block"
-                >
-                  {personalInfo.phone}
-                </a>
-              </div>
-
-              <div className="group border border-neutral-800 bg-neutral-950 hover:border-neutral-700 hover:-translate-y-0.5 hover:bg-neutral-900/60 p-5 rounded-sm space-y-1 transition-all duration-200">
                 <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Location</p>
                 <p className="text-xs sm:text-sm font-bold text-white">
                   {personalInfo.location}
@@ -157,7 +147,7 @@ export default function Contact() {
                 Start a Conversation
               </h3>
               <p className="text-xs text-neutral-400 leading-relaxed">
-                Available for backend engineering positions, full-stack builds, or freelance technical architecture.
+                Want to talk about a project, share a travel idea, or just say hello? I&apos;d be glad to hear from you.
               </p>
               <a
                 href={`mailto:${personalInfo.email}`}
@@ -201,7 +191,7 @@ export default function Contact() {
                 Send a Message
               </h3>
               <p className="text-xs text-neutral-400 mt-1">
-                Fill out the brief form below and I will respond within 24 hours.
+                Fill out the short form and I&apos;ll get back to you as soon as I can.
               </p>
             </div>
 

@@ -20,6 +20,7 @@ import {
   faFacebook,
   faPinterest,
   faYoutube,
+  faTiktok,
 } from '@fortawesome/free-brands-svg-icons';
 import { scrollToSection } from '@/lib/utils';
 import { socialLinks } from '@/data/portfolio';
@@ -29,13 +30,14 @@ interface NavItem {
   label: string;
   icon: IconDefinition;
   isRoute?: boolean;
+  route?: string;
   isSocial?: boolean;
 }
 
 const navItems: NavItem[] = [
   { id: 'about', label: 'About', icon: faUser },
-  { id: 'moments', label: 'Moments', icon: faCamera, isRoute: true },
-  { id: 'projects', label: 'Projects', icon: faFolderOpen },
+  { id: 'moments', label: 'Moments', icon: faCamera, isRoute: true, route: '/moments' },
+  { id: 'work', label: 'Work', icon: faFolderOpen, isRoute: true, route: '/work' },
   { id: 'social', label: 'Social', icon: faShareNodes, isSocial: true },
   { id: 'contact', label: 'Contact', icon: faEnvelope },
 ];
@@ -47,6 +49,7 @@ const socialOptions = [
   { name: 'Facebook',  url: socialLinks.facebook,  icon: faFacebook },
   { name: 'Instagram', url: socialLinks.instagram, icon: faInstagram },
   { name: 'YouTube',   url: socialLinks.youtube,   icon: faYoutube },
+  { name: 'TikTok',    url: socialLinks.tiktok,    icon: faTiktok },
 ];
 
 export default function FloatingMobileNav() {
@@ -60,8 +63,12 @@ export default function FloatingMobileNav() {
       setActiveIdx(1);
       return;
     }
+    if (pathname === '/work') {
+      setActiveIdx(2);
+      return;
+    }
 
-    const sectionIds = ['about', 'projects', 'contact'];
+    const sectionIds = ['about', 'social', 'contact'];
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 250;
@@ -94,7 +101,7 @@ export default function FloatingMobileNav() {
     setIsSocialOpen(false);
 
     if (item.isRoute) {
-      router.push('/moments');
+      router.push(item.route ?? '/');
       return;
     }
 

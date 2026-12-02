@@ -156,7 +156,7 @@ export default function Projects() {
       : allProjects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" ref={ref} className="relative bg-white py-20 sm:py-28 lg:py-36 px-5 sm:px-8 border-b border-neutral-200">
+    <section id="projects" ref={ref} className="relative scroll-mt-24 bg-white py-20 sm:py-28 lg:py-36 px-5 sm:px-8 border-b border-neutral-200">
       <div className="container-custom mx-auto space-y-12 sm:space-y-16">
 
         {/* ── Section Header ── */}
@@ -168,7 +168,7 @@ export default function Projects() {
               transition={{ duration: 0.4 }}
               className="editorial-label"
             >
-              02 — MY PROJECTS
+              04 — SELECTED PROJECTS
             </motion.div>
 
             <h2 className="text-2xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-black leading-[1.02] whitespace-nowrap">
@@ -244,7 +244,7 @@ export default function Projects() {
         </motion.div>
 
         {/* ── Asymmetric Editorial Grid (2 columns on desktop) ── */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        <motion.div layout className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 lg:gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, index) => (
               <motion.div
@@ -257,7 +257,7 @@ export default function Projects() {
                 className="group flex flex-col justify-between border border-neutral-200 bg-white hover:border-black hover:-translate-y-1.5 hover:shadow-[0_16px_40px_rgba(0,0,0,0.06)] transition-all duration-300 ease-out rounded-sm overflow-hidden"
               >
                 {/* ── Project Preview Graphic ── */}
-                <div className="relative aspect-[16/10] bg-[#111111] flex items-center justify-center p-6 border-b border-neutral-200 overflow-hidden">
+                <div className="relative aspect-[16/8] bg-[#111111] flex items-center justify-center p-5 border-b border-neutral-200 overflow-hidden">
                   {/* Top Bar Label */}
                   <div className="absolute top-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-neutral-400">
                     <span>{String(project.id).padStart(2, '0')} // {project.category}</span>
@@ -271,22 +271,22 @@ export default function Projects() {
                 </div>
 
                 {/* ── Project Details ── */}
-                <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2">
-                    <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-black group-hover:underline underline-offset-4 transition-colors">
+                <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
+                  <div className="space-y-1.5">
+                    <h3 className="text-lg sm:text-xl font-bold tracking-tight text-black group-hover:underline underline-offset-4 transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-sm text-[#525252] leading-relaxed">
+                    <p className="text-[13px] text-[#525252] leading-relaxed">
                       {project.description}
                     </p>
                   </div>
 
                   {/* Technology Tags */}
-                  <div className="flex flex-wrap gap-1.5 pt-2">
+                  <div className="flex flex-wrap gap-1.5 pt-1">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="inline-block border border-neutral-200 bg-neutral-50 hover:border-neutral-400 hover:bg-neutral-100 px-2.5 py-1 text-[11px] font-semibold text-neutral-700 rounded-xs transition-colors duration-150 cursor-default"
+                        className="inline-block border border-neutral-200 bg-neutral-50 hover:border-neutral-400 hover:bg-neutral-100 px-2 py-1 text-[10px] font-semibold text-neutral-700 rounded-xs transition-colors duration-150 cursor-default"
                       >
                         {tag}
                       </span>

@@ -9,7 +9,6 @@ export const personalInfo = {
   location: "Kathmandu, Nepal",
   origin: "Udayapur, Bagaha, Nepal",
   email: "raihenjong332@gmail.com",
-  phone: "+977 976-500-6485",
   availability: "Open to work / freelance & full-time",
   resume: "https://www.hiyanjong.com.np/files/HiyanJongRaiCV.pdf",
   image: "/images/profile1.jpg",
@@ -21,11 +20,12 @@ export const personalInfo = {
 export const socialLinks = {
   github: "https://github.com/HiyanjongRai",
   linkedin: "https://www.linkedin.com/in/hiyanjongrai",
-  instagram: "https://www.instagram.com/tilung.hiyanjongrai/",
+  instagram: "https://www.instagram.com/_hatterika/",
   facebook: "https://www.facebook.com/profile.php?id=61573473294780",
   pinterest: "https://www.pinterest.com/HiyanjongRai/",
   blog: "https://hiyanjongblog.vercel.app/",
-  youtube: "https://www.youtube.com/@Axois24"
+  youtube: "https://www.youtube.com/@Axois24",
+  tiktok: "https://www.tiktok.com/@_haterikkaaaaa",
 };
 
 export const metrics = [

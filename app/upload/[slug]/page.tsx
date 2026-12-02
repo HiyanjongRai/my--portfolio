@@ -1,14 +1,9 @@
-'use client';
-
-import React from 'react';
-import { useParams } from 'next/navigation';
 import { UploadClient } from '@/components/upload/UploadClient';
+import { hasUploadAuthorization } from '@/lib/upload-auth';
 
-export default function UploadSlugPage() {
-  const params = useParams();
-  const rawSlug = params?.slug;
-  const slug = typeof rawSlug === 'string' ? rawSlug : Array.isArray(rawSlug) ? rawSlug[0] : '';
-  const isAuthorized = slug.toLowerCase() === 'hiyan';
+export default async function UploadSlugPage({ params }: PageProps<'/upload/[slug]'>) {
+  const { slug } = await params;
+  const isAuthorized = slug === 'vault' && (await hasUploadAuthorization());
 
   return <UploadClient isAuthorized={isAuthorized} slug={slug} />;
 }
