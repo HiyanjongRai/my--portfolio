@@ -69,11 +69,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={ref} className="relative bg-black text-white py-24 sm:py-32 lg:py-40 px-5 sm:px-8 border-b border-neutral-900">
-      <div className="container-custom mx-auto space-y-16 sm:space-y-20">
+    <section id="contact" ref={ref} className="relative bg-black px-5 py-10 text-white sm:px-8 sm:py-12 lg:py-16 border-b border-neutral-900">
+      <div className="container-custom mx-auto space-y-6 sm:space-y-8">
         
         {/* ── Contact Header ── */}
-        <div className="space-y-6 max-w-3xl">
+        <div className="max-w-3xl space-y-4">
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -87,7 +87,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-[0.95] text-white"
+            className="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tighter leading-[0.95] text-white"
           >
             Let&apos;s Keep<br />
             In Touch<span className="text-neutral-500">.</span>
@@ -97,25 +97,25 @@ export default function Contact() {
             initial={{ opacity: 0, y: 14 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-[16px] sm:text-[18px] text-neutral-400 leading-[1.65] max-w-xl"
+            className="max-w-xl text-[15px] leading-relaxed text-neutral-400 sm:text-base"
           >
             Want to talk about something I made, share a travel idea, or just say hello? Send me a message — I&apos;d love to hear from you.
           </motion.p>
         </div>
 
         {/* ── Two-Column Grid: Contact Info & Form ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-7">
           
           {/* LEFT: Direct Contact Channels */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.55, delay: 0.25 }}
-            className="space-y-8"
+            className="space-y-5"
           >
             {/* Quick Channel Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="group border border-neutral-800 bg-neutral-950 hover:border-neutral-700 hover:-translate-y-0.5 hover:bg-neutral-900/60 p-5 rounded-sm space-y-1 transition-all duration-200">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="group border border-neutral-800 bg-neutral-950 hover:border-neutral-700 hover:-translate-y-0.5 hover:bg-neutral-900/60 p-4 rounded-sm space-y-1 transition-all duration-200">
                 <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Direct Email</p>
                 <a
                   href={`mailto:${personalInfo.email}`}
@@ -125,14 +125,14 @@ export default function Contact() {
                 </a>
               </div>
 
-              <div className="group border border-neutral-800 bg-neutral-950 hover:border-neutral-700 hover:-translate-y-0.5 hover:bg-neutral-900/60 p-5 rounded-sm space-y-1 transition-all duration-200">
+              <div className="group border border-neutral-800 bg-neutral-950 hover:border-neutral-700 hover:-translate-y-0.5 hover:bg-neutral-900/60 p-4 rounded-sm space-y-1 transition-all duration-200">
                 <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Location</p>
                 <p className="text-xs sm:text-sm font-bold text-white">
                   {personalInfo.location}
                 </p>
               </div>
 
-              <div className="group border border-neutral-800 bg-neutral-950 hover:border-neutral-700 hover:-translate-y-0.5 hover:bg-neutral-900/60 p-5 rounded-sm space-y-1 transition-all duration-200">
+              <div className="group border border-neutral-800 bg-neutral-950 hover:border-neutral-700 hover:-translate-y-0.5 hover:bg-neutral-900/60 p-4 rounded-sm space-y-1 transition-all duration-200">
                 <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Availability</p>
                 <p className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
@@ -142,7 +142,7 @@ export default function Contact() {
             </div>
 
             {/* Direct Email Outlined CTA */}
-            <div className="border border-neutral-800 hover:border-neutral-700 p-6 rounded-sm space-y-4 transition-colors duration-200">
+            <div className="border border-neutral-800 hover:border-neutral-700 p-4 rounded-sm space-y-3 transition-colors duration-200">
               <h3 className="text-base font-bold uppercase tracking-tight text-white">
                 Start a Conversation
               </h3>
@@ -151,7 +151,7 @@ export default function Contact() {
               </p>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="group inline-flex items-center justify-center gap-2 border border-white text-white hover:bg-white hover:text-black hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 px-6 py-3 text-xs font-bold uppercase tracking-wider rounded-sm w-full sm:w-auto"
+                className="group inline-flex items-center justify-center gap-2 border border-white text-white hover:bg-white hover:text-black hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 px-5 py-2.5 text-xs font-bold uppercase tracking-wider rounded-sm w-full sm:w-auto"
               >
                 Send Direct Email
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
@@ -159,7 +159,7 @@ export default function Contact() {
             </div>
 
             {/* Social Channels */}
-            <div className="space-y-3 pt-2">
+            <div className="space-y-2 pt-1">
               <p className="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Social Networks</p>
               <div className="flex flex-wrap gap-4 text-xs font-bold text-neutral-400 uppercase tracking-wider">
                 {socials.map((social, index) => (
@@ -184,7 +184,7 @@ export default function Contact() {
             initial={{ opacity: 0, x: 20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.55, delay: 0.3 }}
-            className="border border-neutral-800 bg-neutral-950 p-6 sm:p-8 rounded-sm space-y-6 shadow-xl"
+            className="border border-neutral-800 bg-neutral-950 p-4 sm:p-6 rounded-sm space-y-5 shadow-xl"
           >
             <div className="border-b border-neutral-800 pb-4">
               <h3 className="text-lg font-bold tracking-tight text-white uppercase">
@@ -195,7 +195,7 @@ export default function Contact() {
               </p>
             </div>
 
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-3.5" noValidate>
               <div aria-live="polite" aria-atomic="true">
                 {submitError && (
                   <div role="alert" className="border border-red-500/50 bg-red-950/40 px-4 py-3 text-xs font-semibold text-red-300 rounded-sm">
@@ -215,7 +215,7 @@ export default function Contact() {
                     name="from_name"
                     required
                     placeholder="Jane Doe"
-                    className="w-full bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 px-4 py-3 text-sm focus:border-white focus:ring-1 focus:ring-white/20 focus:outline-none rounded-sm transition-all duration-200"
+                    className="w-full bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 px-4 py-2.5 text-sm focus:border-white focus:ring-1 focus:ring-white/20 focus:outline-none rounded-sm transition-all duration-200"
                   />
                 </div>
 
@@ -229,7 +229,7 @@ export default function Contact() {
                     name="from_email"
                     required
                     placeholder="jane@example.com"
-                    className="w-full bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 px-4 py-3 text-sm focus:border-white focus:ring-1 focus:ring-white/20 focus:outline-none rounded-sm transition-all duration-200"
+                    className="w-full bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 px-4 py-2.5 text-sm focus:border-white focus:ring-1 focus:ring-white/20 focus:outline-none rounded-sm transition-all duration-200"
                   />
                 </div>
               </div>
@@ -244,7 +244,7 @@ export default function Contact() {
                   name="subject"
                   required
                   placeholder="Backend Project / Contract Role"
-                  className="w-full bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 px-4 py-3 text-sm focus:border-white focus:ring-1 focus:ring-white/20 focus:outline-none rounded-sm transition-all duration-200"
+                  className="w-full bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 px-4 py-2.5 text-sm focus:border-white focus:ring-1 focus:ring-white/20 focus:outline-none rounded-sm transition-all duration-200"
                 />
               </div>
 
@@ -256,9 +256,9 @@ export default function Contact() {
                   id="message"
                   name="message"
                   required
-                  rows={4}
+                  rows={3}
                   placeholder="Tell me about your goals, timelines, or specifications..."
-                  className="w-full bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 px-4 py-3 text-sm focus:border-white focus:ring-1 focus:ring-white/20 focus:outline-none rounded-sm transition-all duration-200 resize-y"
+                  className="w-full bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 px-4 py-2.5 text-sm focus:border-white focus:ring-1 focus:ring-white/20 focus:outline-none rounded-sm transition-all duration-200 resize-y"
                 />
               </div>
 
@@ -266,7 +266,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="group w-full bg-white text-black hover:bg-neutral-200 hover:-translate-y-0.5 active:translate-y-0 border border-white font-bold text-xs uppercase tracking-wider py-3.5 px-6 rounded-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0 shadow-sm hover:shadow-md"
+                className="group w-full bg-white text-black hover:bg-neutral-200 hover:-translate-y-0.5 active:translate-y-0 border border-white font-bold text-xs uppercase tracking-wider py-3 px-6 rounded-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0 shadow-sm hover:shadow-md"
               >
                 {isSubmitting ? (
                   <>
